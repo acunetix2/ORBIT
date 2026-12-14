@@ -5,24 +5,17 @@
 # ORBIT
 
 **See what your PC is doing, and why.**
-A unified Windows system and developer monitor: real data, fully local, no admin rights needed.
+One window for performance, security, network, hardware and development on Windows: real data, kept on your PC.
 
-[![Version](https://img.shields.io/badge/version-0.6.2-22c55e?style=flat-square)](package.json)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](#requirements)
-[![Electron](https://img.shields.io/badge/Electron-45-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-3D-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
-[![SQLite](https://img.shields.io/badge/storage-SQLite%20(local)-003B57?style=flat-square&logo=sqlite&logoColor=white)](docs/DATA_MODEL.md)
-[![Unit tests](https://img.shields.io/badge/unit%20tests-243%20passing-brightgreen?style=flat-square&logo=vitest&logoColor=white)](docs/TESTING.md)
-[![E2E](https://img.shields.io/badge/e2e-Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)](e2e/app.spec.ts)
+[![Version](https://img.shields.io/badge/version-0.6.2-22c55e?style=flat-square)](CHANGELOG.md)
+[![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](#what-orbit-cant-see)
+[![Rights](https://img.shields.io/badge/runs%20as-standard%20user-22c55e?style=flat-square)](#how-orbit-treats-your-pc)
+[![Storage](https://img.shields.io/badge/data-local%20only-003B57?style=flat-square&logo=sqlite&logoColor=white)](#how-orbit-treats-your-pc)
+[![Telemetry](https://img.shields.io/badge/telemetry-none-success?style=flat-square)](#how-orbit-treats-your-pc)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Privacy](https://img.shields.io/badge/telemetry-none-success?style=flat-square)](docs/SECURITY.md)
 [![itch.io](https://img.shields.io/badge/download-itch.io-FA5C5C?style=flat-square&logo=itchdotio&logoColor=white)](https://acunetix2.itch.io/orbit)
 
-[Features](#features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Quick start](#quick-start) · [Build & package](#build--package) · [Docs](#documentation) · [Roadmap](#roadmap)
+[Why ORBIT](#why-orbit) · [What's new](#whats-new-in-062) · [Capabilities](#capabilities) · [Screenshots](#screenshots) · [How ORBIT treats your PC](#how-orbit-treats-your-pc) · [Roadmap](#roadmap)
 
 <br />
 
@@ -34,64 +27,113 @@ A unified Windows system and developer monitor: real data, fully local, no admin
 
 ## Why ORBIT
 
-Task Manager tells you *what* is running. ORBIT tells you **what changed, who is talking to the internet, which USB stick just appeared, why the battery is wearing out and which dev server is holding port 3000**, all in one window.
+Task Manager shows *what* is running. When something goes wrong, the answer to *why* is scattered across a dozen places: Device Manager, Event Viewer, Windows Security, Task Scheduler, `netstat`, `netsh`, Settings pages and vendor tools. Each has its own vocabulary, and most assume you already know where to look.
+
+ORBIT brings those answers into one place and explains them in plain words:
+
+- **Why is my PC slow?** Which program is using the CPU, the disk or the network, and what changed since yesterday.
+- **Is it safe?** Antivirus, firewall, encryption, unknown USB devices, programs that start themselves, connections to places you didn't expect.
+- **Is the hardware OK?** Battery wear, temperature, failing drivers, a disk filling up.
+- **What's holding port 3000?** Listening ports, their owners, and your dev servers.
 
 | | Principle |
 |---|---|
-| 🔒 | **Local first.** All data lives in one SQLite file. The few online lookups (NVD, exchange rates, lyrics) are labelled in the UI and send only the minimum. |
-| 🧾 | **Real data, never invented.** When Windows doesn't expose a value, ORBIT says so and explains why. Values are labelled *measured*, *reported* or *estimated*. |
-| 👤 | **Standard user rights.** No admin needed to run; actions that need elevation ask first. |
-| 🛡️ | **Hardened shell.** Sandboxed renderer, allowlisted IPC, PowerShell scripts with parameters passed as data. |
+| 🧾 | **Real data, never invented.** When Windows doesn't expose a value, ORBIT says so and why. Values are labelled *measured*, *reported* or *estimated*. |
+| 🔒 | **Local first.** Everything is stored in one file on your PC. The few online lookups are labelled in the app and send only what they need. |
+| 👤 | **Least privilege.** Runs as a standard user. Anything that changes the system asks first, and Windows asks for approval when it needs administrator rights. |
+| 🧭 | **Explains, doesn't scare.** A flag is a hint with its reason, not a verdict. |
 
-## Features
+## What's new in 0.6.2
 
-ORBIT has **42 modules**, grouped the same way as the sidebar.
+Coming from **0.6.1**? Here's what this release adds. Run the 0.6.2 setup over your current install (or let ORBIT pick up the update package from *Settings › Updates*): your history and settings are kept.
 
-<table>
-<tr>
-<td valign="top" width="50%">
+| | New | Why |
+|---|---|---|
+| 🛡️ | **Protection page** | Windows' security status (Defender, firewall, BitLocker, Secure Boot, UAC, memory integrity, Smart App Control) is spread over several apps. Now it's one score with a link to fix each item. |
+| 🛟 | **Restore points before changes** | Cleanup, uninstalling, updates and quick fixes change Windows. An opt-in safety net makes a restore point first; if it can't, nothing changes. |
+| ⬆️ | **App updates** | Outdated apps are the most common way in for attackers. ORBIT lists newer versions through winget and updates the one you pick. |
+| 🗓️ | **Scheduled tasks** | Programs (and malware) also start themselves through Task Scheduler, not only at sign-in. Unusual ones are flagged with the reason. |
+| 📊 | **Performance page** | Task Manager-style graphs for every disk and every network adapter, not just totals, so you can see *which* drive or connection is busy. |
+| 🌍 | **Wi-Fi in any language** | Wi-Fi details now come straight from Windows' Wi-Fi interface, so they work on every Windows display language. |
 
-### ✨ Main
-- **Overview:** live CPU, memory, disk, battery and network gauges, plus a security summary
-- **Ask ORBIT:** ask plain-language questions about this PC (built-in answers, or local LLM through Ollama / LM Studio)
-- **Rewind:** replay any minute of the last 14 days
-- **3D PC:** an interactive Three.js model of your machine; open it up to see the parts
-- **Screen time**, **Machine health** (temperature and cooling), **Media** (with hearing-health tracking), **Spotify**, **Gaming** (close what costs frames)
-- **Desk mode** (ambient display) and **Weekly report**
+Full list: [CHANGELOG.md](CHANGELOG.md).
+
+## Capabilities
+
+ORBIT has **42 pages**, grouped like its sidebar.
+
+### ✨ Everyday
+
+| Capability | What it does | Why it matters |
+|---|---|---|
+| **Overview** | Live CPU, memory, disk, battery and network, plus a security summary | One glance tells you whether anything needs attention |
+| **Ask ORBIT** | Plain-language questions about this PC: "Why is my PC slow?", "When will my disk be full?" | Answers come from your PC's own data, not generic advice. A local AI model (Ollama, LM Studio) is optional |
+| **Rewind** | Replay any minute of the last 14 days | "It was slow at 3 pm" becomes something you can look at |
+| **3D PC** | An interactive model of your machine with live readings on its parts | Makes the hardware tangible for people who don't read spec sheets |
+| **Screen time** | Time spent in each app, per day and week | Same insight phones give you, for your PC |
+| **Machine health** | Temperature, cooling and overall health | Heat is the quiet cause of slowdowns and short hardware life |
+| **Media** and **Spotify** | What's playing, with hearing-health tracking against the WHO limit | Loud headphones for hours do lasting damage |
+| **Gaming** | Settings and background apps that cost frames or add lag | Fixes the usual suspects before you blame the hardware |
+| **Desk mode** and **Weekly report** | An ambient dashboard for a second screen, and a weekly summary | Keeps an eye on the PC without opening anything |
 
 ### 📈 Monitor
-- **Running Programs** with real icons and safe end-process
-- **Performance:** Task Manager-style graphs for CPU, memory, every disk and every network adapter
-- **Network Activity:** per-program connections, remote hosts, geo
-- **Wi-Fi:** signal history and nearby networks
-- **Battery Intelligence:** health, wear and charge rate
-- **Privacy** (camera, microphone and location use), **Forecasts** ("when will my disk be full?"), **Costs** (electricity and internet), **App usage**, **What changed** (installs, updates, new autoruns)
-- **Startup:** boot-time history, startup apps, and scheduled tasks with hints for ones worth a look
 
-</td>
-<td valign="top" width="50%">
+| Capability | What it does | Why it matters |
+|---|---|---|
+| **Running Programs** | Every process with its real icon, publisher and resource use; end one safely | Protected system processes can't be ended by mistake |
+| **Performance** | Graphs for CPU, memory, each disk and each network adapter | Totals hide which device is the bottleneck |
+| **Network Activity** | Which program talks to whom, where in the world, and history | Spots apps phoning home or connections you never expected |
+| **Wi-Fi** | Signal history, nearby networks, saved networks and sharing by QR code | Tells a weak signal apart from a bad internet connection |
+| **Battery Intelligence** | Charge, health, wear and charge rate | A battery at 43% health explains a laptop that dies by lunch |
+| **Privacy** | Which apps used the camera, microphone and location, and when | You should know when your camera was on |
+| **Forecasts** | Where disk space, battery health and data use are heading | Act before the disk is full, not after |
+| **Costs** | Electricity and internet cost of this PC | Puts a number on leaving it on overnight |
+| **App usage** and **Startup** | Data and energy per app; boot-time history, startup apps and scheduled tasks | Slow starts usually have a name; ORBIT shows it |
+| **What changed** | Installs, updates and new things that run on their own | "It worked yesterday" starts with knowing what changed |
 
-### 🔧 Hardware
-- **This PC**, **Devices**, **Hardware tests** (keyboard and more)
-- **Drivers:** problem devices, unsigned or old drivers, Windows Update search
-- **Storage map**, **Apps** (with updates through winget), **Cleanup**
-- **Protection:** Defender, firewall, BitLocker, Secure Boot, UAC, memory integrity, Smart App Control, and restore points before changes
-- **Ransomware tripwire:** decoy files that warn you the moment something starts encrypting your folders
-- **USB Security:** every device seen, trust decisions, plug-in alerts
+### 🔧 Hardware & security
+
+| Capability | What it does | Why it matters |
+|---|---|---|
+| **Protection** | Security status with a score, and restore points | Turned-off protection is easy to miss and costly to discover late |
+| **This PC**, **Devices**, **Hardware tests** | Specs, connected devices, keyboard, display, camera and sound tests | Check a key, a dead pixel or a mic without installing tools |
+| **Drivers** | Problem devices, missing, unsigned and outdated drivers, Windows Update drivers | Device Manager's error codes, translated |
+| **Storage map** and **Cleanup** | What fills your disk, and safe cleanup of temp files and caches | Space back without deleting anything you meant to keep |
+| **Apps** | Everything installed, uninstall, and updates through winget | One list instead of three Settings pages |
+| **Ransomware tripwire** | Decoy files that warn you the moment something starts encrypting your folders | Minutes matter when ransomware runs |
+| **USB Security** | Every USB device ever seen, trust decisions, alerts on plug-in | An unknown device is one of the oldest ways in |
 
 ### 🧰 Tools
-- **Software Vulnerabilities:** inventory plus opt-in NVD lookup
-- **Log Analyzer:** event logs or files, with grouping, bursts and explanations
-- **Network Troubleshooter:** adapter, router, DNS, internet and HTTPS checks; ping, TCP and traceroute
-- **Local Development:** listening ports, their owners, and launching dev servers
-- **Automation** (when-then rules, off until you turn them on) and **Phone** (see this PC from your phone on the same Wi-Fi)
 
-### ⚙️ System
-- **Activity History**, **Settings** (Permission Center, privacy, retention), global search with <kbd>Ctrl</kbd>+<kbd>K</kbd>
+| Capability | What it does | Why it matters |
+|---|---|---|
+| **Software Vulnerabilities** | Installed software inventory, with an opt-in check against the NVD | Know which installed versions have published flaws |
+| **Log Analyzer** | Windows event logs or log files, grouped, with error bursts and plain explanations | Thousands of events become a handful of patterns |
+| **Network Troubleshooter** | A guided check (adapter, Wi-Fi, router, DNS, internet, HTTPS), quick fixes, ping, DNS, TCP and traceroute | Finds *where* the connection breaks, in order |
+| **Local Development** | Listening ports, who owns them, and launching your projects' dev servers | Ends the "port already in use" hunt |
+| **Automation** | When-then rules, off until you turn them on | Routine reactions without a script |
+| **Phone** | See this PC from your phone on the same Wi-Fi | Check on a long job from the couch |
+| **Activity History** and **Settings** | Everything ORBIT did and noticed; permissions, privacy and retention | Nothing happens behind your back |
 
-</td>
-</tr>
-</table>
+### Always on, in the background
+
+Closing the window keeps ORBIT in the **system tray**. Plugging in a USB device brings it forward on that device, and alerts arrive for untrusted devices, temperature and tripwire events.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant W as Windows
+    participant O as ORBIT
+    participant Y as You
+
+    W->>O: A USB device was plugged in
+    O->>O: Compare with devices seen before
+    alt New or untrusted device
+        O->>Y: Alert and open the device's page
+        Y->>O: Trust it, or keep it flagged
+    end
+    O->>O: Record it in Activity History
+```
 
 ## Screenshots
 
@@ -101,8 +143,8 @@ ORBIT has **42 modules**, grouped the same way as the sidebar.
 <td width="50%"><img src="docs/images/performance.png" alt="Performance" /><br /><sub><b>Performance:</b> every disk and adapter, second by second</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/twin.png" alt="3D PC" /><br /><sub><b>3D PC:</b> your machine, live, in Three.js</sub></td>
-<td width="50%"><img src="docs/images/assistant.png" alt="Ask ORBIT" /><br /><sub><b>Ask ORBIT:</b> questions answered on this PC</sub></td>
+<td><img src="docs/images/twin.png" alt="3D PC" /><br /><sub><b>3D PC:</b> your machine, live</sub></td>
+<td><img src="docs/images/assistant.png" alt="Ask ORBIT" /><br /><sub><b>Ask ORBIT:</b> questions answered on this PC</sub></td>
 </tr>
 <tr>
 <td><img src="docs/images/battery.png" alt="Battery Intelligence" /><br /><sub><b>Battery Intelligence:</b> health, wear, charge rate</sub></td>
@@ -114,7 +156,7 @@ ORBIT has **42 modules**, grouped the same way as the sidebar.
 </tr>
 <tr>
 <td><img src="docs/images/logs.png" alt="Log Analyzer" /><br /><sub><b>Log Analyzer:</b> grouping, bursts, explanations</sub></td>
-<td><img src="docs/images/forecast.png" alt="Forecasts" /><br /><sub><b>Forecasts:</b> trends projected forward</sub></td>
+<td><img src="docs/images/forecast.png" alt="Forecasts" /><br /><sub><b>Forecasts:</b> where things are heading</sub></td>
 </tr>
 <tr>
 <td><img src="docs/images/rewind.png" alt="Rewind" /><br /><sub><b>Rewind:</b> replay any minute of the last 14 days</sub></td>
@@ -122,231 +164,49 @@ ORBIT has **42 modules**, grouped the same way as the sidebar.
 </tr>
 </table>
 
-> Screenshots are taken from the real app with `scripts/shot.ps1` (see [Screenshots tooling](#screenshots-tooling)).
+## How ORBIT treats your PC
 
-## Architecture
+A monitor sees a lot, so ORBIT is built to be trusted with it.
 
 ```mermaid
 flowchart LR
-    subgraph R["Renderer · sandboxed Chromium"]
-        UI["React 19 pages<br/>src/modules/*"]
-        KIT["Shared UI kit<br/>charts · tables · 3D"]
-    end
-
-    subgraph P["Preload"]
-        BR["contextBridge<br/>window.orbit.invoke / on"]
-    end
-
-    subgraph M["Main process · Node"]
-        CMD["commands.ts<br/>allowlist + validation"]
-        SVC["services/*<br/>processes · network · usb · battery<br/>drivers · wifi · forecast · rewind …"]
-        SMP["samplers.ts<br/>background loops"]
-        PLT["platform/<br/>exec · PowerShell pool"]
-        DB[("SQLite<br/>node:sqlite")]
-    end
-
-    OS[["Windows<br/>WMI · perf counters · netsh · event log"]]
-
-    UI --> KIT
-    UI <-->|IPC| BR
-    BR <--> CMD
-    CMD --> SVC
-    SMP --> SVC
-    SVC --> PLT
-    SVC --> DB
-    PLT --> OS
-    SMP -. "perf://sample<br/>usb://changed" .-> BR
+    W[["Windows<br/>(what it already knows)"]] -->|read with standard rights| O(("ORBIT"))
+    O -->|stored| F[("One local file<br/>on your PC")]
+    O -->|only when you act| C{{"Changes<br/>ask first"}}
+    O -.->|only labelled lookups<br/>you turn on| N["Internet"]
 ```
 
-### Data flow: a USB device is plugged in
+- **Reads, doesn't snoop.** ORBIT reads what Windows already reports. It never records window titles, keystrokes or file contents.
+- **Local storage, your retention.** History lives in one file on your PC, kept for as long as you choose and cleared whenever you like.
+- **Online only on purpose.** The vulnerability check, exchange rates, lyrics and app-update checks go online only when you turn them on or click, and each says what it sends.
+- **Every change asks first.** Ending a process, turning off a startup app, uninstalling, cleaning up or updating all need your confirmation, and are recorded in Activity History.
+- **Safety net.** With *Restore point before changes* on, ORBIT makes a Windows restore point before it changes anything.
+- **No telemetry.** ORBIT doesn't report usage anywhere.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant W as Windows (WMI)
-    participant S as USB sampler
-    participant D as SQLite
-    participant N as Notifications / tray
-    participant UI as Renderer
+## What ORBIT can't see
 
-    W->>S: Win32_DeviceChangeEvent
-    S->>S: Re-enumerate devices
-    S->>D: Diff against known devices, record events
-    alt Unreviewed or untrusted device
-        S->>N: Notify and bring ORBIT forward
-    end
-    S-->>UI: usb://changed
-    UI->>UI: Refresh USB Security page
-```
+Being honest about limits is part of showing real data.
 
-### Codebase at a glance
-
-```mermaid
-pie showData
-    title Lines of TypeScript by area
-    "UI modules (src/modules)" : 21928
-    "Main services (electron/services)" : 9535
-    "Shared UI kit (src/shared)" : 3947
-    "Tests" : 2535
-    "Platform adapters (electron/platform)" : 1355
-    "App shell" : 972
-    "Database layer" : 444
-```
-
-### Tech stack
-
-| Layer | Tech |
+| Area | Limit |
 |---|---|
-| Shell | Electron 45 (sandbox, context isolation, no node integration) |
-| UI | React 19, Tailwind CSS 4, Lucide icons, TanStack Virtual |
-| 3D | Three.js |
-| Build | Vite 8, esbuild, TypeScript (strict) |
-| Data | `node:sqlite` with migrations |
-| OS access | Warm PowerShell worker pool, fixed scripts, absolute System32 paths |
-| Tests | Vitest (243 unit tests), Playwright for Electron (17 end-to-end tests), adapter smoke test |
-| Packaging | electron-builder (NSIS and portable) and a custom setup wizard |
-
-## Quick start
-
-### Requirements
-
-- Windows 10 or 11 (x64)
-- Node.js 22 or later (to build)
-
-```powershell
-git clone https://github.com/acunetix2/ORBIT.git
-cd ORBIT
-npm install
-npm run dev        # Vite + Electron with hot reload
-npm start          # production build, then run it
-```
-
-### Background and USB trigger
-
-Closing the window leaves ORBIT in the **system tray**. Plugging in a USB device brings ORBIT forward on that device (change or turn off in *Settings › Notifications*). With *Start ORBIT when I sign in* on, it starts hidden in the tray.
-
-## Test
-
-```powershell
-npm run typecheck  # TypeScript, strict
-npm test           # unit tests (vitest)
-npm run smoke      # runs every read-only PowerShell adapter against this PC and prints row counts
-npm run e2e        # builds, then drives the real app with Playwright on a throwaway profile
-```
-
-> [!WARNING]
-> Run `npm test` from PowerShell or cmd. In Git Bash, a drive-letter casing mismatch (`C:` vs `c:`) makes vitest load two copies of itself, and every suite fails with *"Cannot read properties of undefined (reading 'config')"*.
-
-## Build & package
-
-```mermaid
-flowchart LR
-    A[src + electron] -->|tsc -b| B[typecheck]
-    B -->|vite build| C[dist/]
-    B -->|build-electron.mjs| D[dist-electron/]
-    C & D --> E{target}
-    E -->|npm run setup| F["ORBIT-Setup-&lt;ver&gt;.zip<br/>custom wizard"]
-    E -->|npm run dist:portable| G["ORBIT-&lt;ver&gt;-portable.exe"]
-    E -->|npm run dist| H["NSIS installer<br/>+ portable"]
-```
-
-| Command | Output | Notes |
-|---|---|---|
-| `npm run setup` | `release/ORBIT-Setup-<version>.zip` | **Recommended.** Custom wizard; runs under Smart App Control. |
-| `npm run dist:portable` | `ORBIT-<version>-portable.exe` | Single file. Blocked where Smart App Control is on (unsigned). |
-| `npm run dist` | NSIS installer + portable | Must be **built** on a PC or CI runner without Smart App Control. |
-
-**Setup wizard pages:** Welcome → Before you install → Install location (Browse and disk-space check) → Options (shortcuts, tray, start at sign-in) → Installing → Finish.
-
-- Installs per user (`%LOCALAPPDATA%\Programs\ORBIT`); no admin rights needed.
-- Registers in **Settings › Apps**. Uninstall asks first and deletes your data only if you tick the box.
-- Running Setup again updates in place and keeps history and settings.
-
-<details>
-<summary><b>Why a custom wizard?</b></summary>
-
-ORBIT isn't code-signed yet, and Smart App Control blocks unsigned executables it hasn't seen before. That includes everything electron-builder produces, because it rewrites `electron.exe`, and the helper NSIS runs during the build. Setup (and the installed `ORBIT.exe`) is the stock Electron runtime, byte-for-byte and only renamed. Windows already knows that runtime, so it runs. ORBIT's code lives in `resources/app.asar`. The visible trade-off: in Explorer the exe shows Electron's icon, while the shortcuts, window and taskbar show ORBIT's. Code signing (for example Azure Trusted Signing) removes the need for all of this. See ADR-007 in [DECISIONS](docs/DECISIONS.md).
-
-Dev: `node scripts/build-setup.mjs --shot <dir>` saves a PNG of every wizard page.
-</details>
-
-### Icons
-
-`npm run icons` regenerates the logo (`assets/orbit-mark.svg`, from `scripts/gen-mark.mjs`) and every icon derived from it: `public/orbit-icon.png`, `public/orbit-mark.svg`, `build/icon.ico`, `build/icon.png`.
-
-### Screenshots tooling
-
-```powershell
-.\scripts\shot.ps1 -Route overview -Out "$PWD\docs\images\overview.png" -Delay 25000
-```
-
-Run `npm run build` first. Route ids are listed in `src/app-shell/router.tsx`.
-
-## Project structure
-
-```text
-ORBIT/
-├─ electron/            # main process
-│  ├─ main.ts           # window, tray, lifecycle
-│  ├─ preload.ts        # contextBridge API
-│  ├─ commands.ts       # allowlisted IPC handlers
-│  ├─ samplers.ts       # background loops
-│  ├─ services/         # one file per domain (usb, wifi, battery, ...)
-│  ├─ platform/         # exec + PowerShell worker pool + scripts
-│  ├─ db/               # SQLite, migrations, repository
-│  └─ setup/ installer/ # custom setup wizard
-├─ src/
-│  ├─ app-shell/        # sidebar, top bar, router, search, onboarding
-│  ├─ modules/          # one folder per page + pure, tested domain logic
-│  └─ shared/           # UI kit, charts, hooks, IPC client
-├─ e2e/                 # Playwright end-to-end tests
-├─ scripts/             # build, icons, geo data, screenshots
-└─ docs/                # PRD, architecture, specs, ADRs
-```
-
-## Documentation
-
-| Document | Contents |
-| --- | --- |
-| [PRD](docs/PRD.md) | Product goals, users, scope |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | Processes, layers, data flow |
-| [TECH_SPEC](docs/TECH_SPEC.md) | Stack, adapters, sampling, performance |
-| [DATA_MODEL](docs/DATA_MODEL.md) | SQLite schema and retention |
-| [API_SPEC](docs/API_SPEC.md) | IPC commands and events |
-| [SECURITY](docs/SECURITY.md) | Threat model and safeguards |
-| [UX_DESIGN](docs/UX_DESIGN.md) | Visual language and interaction rules |
-| [TESTING](docs/TESTING.md) | Test strategy and how to verify |
-| [TASKS](docs/TASKS.md) | Done and remaining work |
-| [DECISIONS](docs/DECISIONS.md) | Architecture decision records |
-| [LIMITATIONS](docs/LIMITATIONS.md) | Known limits and what ORBIT can't see |
+| Platform | Windows 10 and 11 only, for now |
+| Without administrator rights | Paths of other users' processes, the Security event log, and the list of restore points are hidden. ORBIT says so where it applies |
+| Network | Very short connections between samples can be missed; per-program bandwidth isn't available without administrator rights |
+| Battery | Most laptop batteries don't report temperature |
+| Temperature | Comes from Windows' thermal zone, not per-core sensors; fan speed usually isn't reported |
+| App updates | winget matches apps by name and can pick the wrong package, so ORBIT shows the package id it matched |
+| Flags and hints | Risk hints for tasks, drivers and connections are heuristics with reasons, not verdicts |
 
 ## Roadmap
 
-- [x] Electron shell, hardened IPC, SQLite, PowerShell worker pool
-- [x] 42 modules, Task Manager-style 1 s graphs, 3D PC, Rewind, Forecasts
-- [x] Custom per-user setup wizard
-- [ ] Code signing (Azure Trusted Signing) so every installer runs under Smart App Control
-- [ ] Full vulnerability matching (CPE mapping, offline NVD cache, confidence levels)
+- [x] 42 pages, Task Manager-style live graphs, 3D PC, Rewind, Forecasts
 - [x] Protection page and restore points before changes
-- [x] App updates through winget, scheduled tasks on Startup
-- [x] Per-disk and per-adapter graphs (Performance page)
-- [x] End-to-end UI tests (Playwright for Electron)
-- [x] Language-independent Wi-Fi (Native Wifi API)
-- [ ] Per-process network bandwidth (needs admin-only kernel tracing)
-- [ ] Linux and macOS adapters
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md).
-
-## Privacy & security
-
-- The renderer has no Node access; navigation, pop-ups and permission requests are denied.
-- Every IPC command is allowlisted and validated, and returns `{ ok, data }` or `{ ok: false, error }`.
-- Ending a process re-checks the PID and name and refuses protected system processes.
-- See [SECURITY.md](docs/SECURITY.md) for the threat model.
-
----
+- [x] App updates, scheduled tasks, per-disk and per-adapter graphs
+- [x] Wi-Fi on every Windows display language
+- [ ] Code signing, so Windows' Smart App Control trusts every installer
+- [ ] Full vulnerability matching with an offline database and confidence levels
+- [ ] Per-program network bandwidth
+- [ ] Linux and macOS
 
 ## License
 
