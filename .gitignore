@@ -1,0 +1,20 @@
+node_modules
+dist
+dist-electron
+release
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+dist-setup
+test-results
+playwright-report
+
+# Local AI-agent tooling (not part of ORBIT)
+.claude/
+.cursor/
+.kiro/
+.github/hooks/
+.github/instructions/
+.github/copilot-instructions.md
+CLAUDE.md
+ORBIT_unified_desktop_system_monitor_master_prompt.md

@@ -1,0 +1,90 @@
+{
+  "name": "orbit",
+  "private": true,
+  "version": "0.6.2",
+  "description": "ORBIT - unified desktop system & developer monitor",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k -n ui,app -c green,blue \"vite\" \"node scripts/build-electron.mjs --watch\" \"wait-on tcp:127.0.0.1:1420 file:dist-electron/main.cjs && electron . --dev\"",
+    "build": "tsc -b && vite build && node scripts/build-electron.mjs",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win",
+    "dist:portable": "npm run build && electron-builder --win portable",
+    "setup": "npm run build && electron-builder --win --dir && node scripts/build-setup.mjs",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "geo-data": "node scripts/geo-data.mjs",
+    "icons": "node scripts/gen-mark.mjs && node scripts/render-icon.mjs",
+    "smoke": "esbuild electron/platform/smoke.ts --bundle --platform=node --format=cjs --outfile=dist-electron/smoke.cjs --log-level=warning && node dist-electron/smoke.cjs",
+    "e2e": "npm run build && playwright test",
+    "e2e:only": "playwright test"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.181.2"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/michroma": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-virtual": "^3.14.34",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.orbit.desktop",
+    "productName": "ORBIT",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "ORBIT",
+      "artifactName": "ORBIT-Setup-${version}.exe",
+      "createDesktopShortcut": true
+    },
+    "portable": {
+      "artifactName": "ORBIT-${version}-portable.exe"
+    }
+  },
+  "license": "MIT",
+  "author": "acunetix2"
+}

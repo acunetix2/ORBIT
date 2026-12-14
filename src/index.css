@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+/*
+  ORBIT design tokens.
+  Dark charcoal/green-tinted foundation, restrained green accent.
+  Severity: red=critical, orange=high, yellow=medium, blue=info. Never colour-only:
+  every severity badge also carries a label and an icon.
+*/
+@theme {
+  --color-bg: var(--orbit-bg);
+  --color-bg-sunken: var(--orbit-bg-sunken);
+  --color-panel: var(--orbit-panel);
+  --color-panel-2: var(--orbit-panel-2);
+  --color-line: var(--orbit-line);
+  --color-line-strong: var(--orbit-line-strong);
+  --color-fg: var(--orbit-fg);
+  --color-fg-muted: var(--orbit-fg-muted);
+  --color-fg-subtle: var(--orbit-fg-subtle);
+  --color-accent: var(--orbit-accent);
+  --color-accent-strong: var(--orbit-accent-strong);
+  --color-accent-soft: var(--orbit-accent-soft);
+  --color-accent-fg: var(--orbit-accent-fg);
+  --color-info: var(--orbit-info);
+  --color-info-soft: var(--orbit-info-soft);
+  --color-violet: var(--orbit-violet);
+  --color-critical: var(--orbit-critical);
+  --color-critical-soft: var(--orbit-critical-soft);
+  --color-high: var(--orbit-high);
+  --color-high-soft: var(--orbit-high-soft);
+  --color-medium: var(--orbit-medium);
+  --color-medium-soft: var(--orbit-medium-soft);
+
+  /* Bundled typefaces (offline, CSP-safe): Manrope for text, Space Grotesk for headings and
+     live numbers, Michroma for the wordmark, JetBrains Mono for addresses, ports and logs. */
+  --font-sans: "Manrope Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-brand: "Michroma", "Space Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  --radius-card: 14px;
+}
+
+:root,
+[data-theme="dark"] {
+  --orbit-bg: #070b09;
+  --orbit-bg-sunken: #050806;
+  --orbit-panel: #0c1210;
+  --orbit-panel-2: #111a16;
+  --orbit-line: #1a2621;
+  --orbit-line-strong: #253630;
+  --orbit-fg: #e8efeb;
+  --orbit-fg-muted: #9aaba3;
+  --orbit-fg-subtle: #64756d;
+  --orbit-accent: #2ee06f;
+  --orbit-accent-strong: #22c55e;
+  --orbit-accent-soft: rgba(46, 224, 111, 0.12);
+  --orbit-accent-fg: #04130a;
+  --orbit-info: #4c9bff;
+  --orbit-info-soft: rgba(76, 155, 255, 0.12);
+  --orbit-violet: #a07bff;
+  --orbit-critical: #ff5a5f;
+  --orbit-critical-soft: rgba(255, 90, 95, 0.13);
+  --orbit-high: #ff9640;
+  --orbit-high-soft: rgba(255, 150, 64, 0.13);
+  --orbit-medium: #f5c542;
+  --orbit-medium-soft: rgba(245, 197, 66, 0.13);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --orbit-bg: #f3f6f4;
+  --orbit-bg-sunken: #e9eeeb;
+  --orbit-panel: #ffffff;
+  --orbit-panel-2: #f6f9f7;
+  --orbit-line: #dde5e1;
+  --orbit-line-strong: #c7d3cd;
+  --orbit-fg: #0f1a15;
+  --orbit-fg-muted: #4b5d55;
+  --orbit-fg-subtle: #7b8c84;
+  --orbit-accent: #14a44d;
+  --orbit-accent-strong: #0f8a3f;
+  --orbit-accent-soft: rgba(20, 164, 77, 0.1);
+  --orbit-accent-fg: #ffffff;
+  --orbit-info: #1f6fd6;
+  --orbit-info-soft: rgba(31, 111, 214, 0.1);
+  --orbit-violet: #6b46d9;
+  --orbit-critical: #d32f37;
+  --orbit-critical-soft: rgba(211, 47, 55, 0.1);
+  --orbit-high: #c25e00;
+  --orbit-high-soft: rgba(194, 94, 0, 0.1);
+  --orbit-medium: #9a7400;
+  --orbit-medium-soft: rgba(154, 116, 0, 0.12);
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--orbit-bg);
+  color: var(--orbit-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Allow selecting technical values: addresses, paths, log lines. */
+.selectable,
+.font-mono,
+input,
+textarea {
+  user-select: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orbit-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--orbit-line-strong);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes orbit-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.live-dot {
+  animation: orbit-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom title bar: draggable regions; interactive controls opt out. */
+.drag {
+  -webkit-app-region: drag;
+}
+.drag button,
+.drag input,
+.drag a,
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Activity indicator: 12 bars that fade in sequence (ORBIT's loader). */
+@keyframes orbit-bar-fade {
+  from { opacity: 1; }
+  to { opacity: 0.15; }
+}
+.orbit-loader rect {
+  animation: orbit-bar-fade 1s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader rect { animation-duration: 3s; }
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Font style presets (Settings › General). "orbit" is the default defined in @theme. */
+html[data-font="windows"] {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+html[data-font="grotesk"] {
+  --font-sans: "Space Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+}
+html[data-font="technical"] {
+  --font-sans: "JetBrains Mono Variable", Consolas, ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+}
+html[data-font="technical"] body {
+  font-size: 13px;
+}
+
+/* Custom dropdown list: quick fade/scale from the trigger. Uses `scale` so the up-flip transform is untouched. */
+@keyframes orbit-pop-in {
+  from { opacity: 0; scale: 0.97; }
+  to { opacity: 1; scale: 1; }
+}
+.orbit-pop { animation: orbit-pop-in 120ms cubic-bezier(0.2, 0, 0, 1); transform-origin: top; }
+@media (prefers-reduced-motion: reduce) { .orbit-pop { animation: none; } }
+
+/* ---------------------------------------------------------------- motion for new modules */
+@keyframes orbit-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes orbit-bell {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(16deg); }
+  30% { transform: rotate(-14deg); }
+  45% { transform: rotate(10deg); }
+  60% { transform: rotate(-6deg); }
+  75% { transform: rotate(3deg); }
+}
+@keyframes orbit-core {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+/* Charging animation: bubbles rise from the base, the ring spins, the glow breathes. */
+@keyframes orbit-bubble {
+  0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+  12% { opacity: 0.95; }
+  85% { opacity: 0.85; }
+  100% { transform: translate(var(--dx, 0px), var(--rise, -190px)) scale(1); opacity: 0; }
+}
+@keyframes orbit-glow {
+  0%, 100% { opacity: 0.55; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+@keyframes orbit-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes orbit-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Lyrics stage: each new line rises into place; the background drifts slowly. */
+@keyframes orbit-line-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes orbit-drift {
+  0%, 100% { transform: scale(1.25) translate(0, 0) rotate(0deg); }
+  50% { transform: scale(1.35) translate(-3%, 2%) rotate(4deg); }
+}
+/* Lyrics stage: word entrances (one style per line) and the outgoing line. */
+@keyframes orbit-w-rise {
+  from { opacity: 0; transform: translateY(0.7em) rotateX(70deg); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes orbit-w-pop {
+  0% { opacity: 0; transform: scale(0.2); }
+  70% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes orbit-w-wave {
+  from { opacity: 0; transform: translateX(-0.6em) skewX(-18deg); letter-spacing: 0.4em; filter: blur(6px); }
+  to { opacity: 1; transform: none; letter-spacing: inherit; filter: none; }
+}
+@keyframes orbit-w-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes orbit-line-out {
+  from { opacity: 1; transform: none; filter: none; }
+  to { opacity: 0; transform: translateY(-0.9em) scale(0.92); filter: blur(12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="orbit-bubble"], [style*="orbit-spin"], [style*="orbit-wave"], [style*="orbit-line-in"], [style*="orbit-drift"], [style*="orbit-w-"], [style*="orbit-line-out"] { animation: none !important; }
+}
+
+@keyframes orbit-blink {
+  0%, 100% { background: var(--orbit-bg-sunken); }
+  50% { background: var(--orbit-accent); box-shadow: 0 0 8px var(--orbit-accent); }
+}
+
+@keyframes orbit-dash {
+  to { stroke-dashoffset: -8; }
+}
